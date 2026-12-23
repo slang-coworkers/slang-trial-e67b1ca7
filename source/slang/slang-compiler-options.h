@@ -151,8 +151,18 @@ struct CompilerOptionSet
                     {
                         if (existingVal.kind == CompilerOptionValueKind::Int)
                             return existingVal.intValue == element.intValue;
-                        else
-                            return existingVal.stringValue == element.stringValue;
+                        if (name == CompilerOptionName::DownstreamArgs)
+                        {
+                            // A DownstreamArgs value names a downstream tool in `stringValue`
+                            // and carries that tool's serialized arguments in `stringValue2`.
+                            // Two values for the same tool are separate argument lists that
+                            // must compose when option sets merge across levels (session,
+                            // target, component), not collapse to whichever was stored first,
+                            // so they only match when both fields agree.
+                            return existingVal.stringValue == element.stringValue &&
+                                   existingVal.stringValue2 == element.stringValue2;
+                        }
+                        return existingVal.stringValue == element.stringValue;
                     });
                 if (index != -1)
                 {
