@@ -4,8 +4,6 @@
 #include "slang.h"
 #include "unit-test/slang-unit-test.h"
 
-#include <string.h>
-
 using namespace Slang;
 
 // linkWithOptions stores the link-time options in the linked component's own option set, which
